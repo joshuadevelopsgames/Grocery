@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Grocery Price Analyzer</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { margin-bottom: 1rem; }
+        .summary { margin-bottom: 2rem; padding: 1rem; background-color: #f0f0f0; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f8f8; }
+        .cheapest { color: green; font-weight: bold; }
+        .back-link { display: inline-block; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Analysis Results</h1>
+
+    <div class="summary">
+        <h2>Cheapest Option: <span class="cheapest">{{ results.cheapest_store }}</span> ($<span class="cheapest">{{ results.cheapest_total }}</span>)</h2>
+        <p>Comparison:</p>
+        <ul>
+        {% for store, total in results.store_totals.items() %}
+            <li><strong>{{ store }}:</strong> ${{ total }} {% if store == results.cheapest_store %}(Best Price!){% endif %}</li>
+        {% endfor %}
+        </ul>
+    </div>
+
+    <h3>Detailed Breakdown</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Matched As</th>
+                {% for store in results.store_totals.keys() %}
+                <th>{{ store }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in results.details %}
+            <tr>
+                <td>{{ item.item }}</td>
+                <td>{{ item.matched_as }}</td>
+                {% for store in results.store_totals.keys() %}
+                <td>
+                    {% if item.prices[store] %}
+                    ${{ item.prices[store].price }} <small>({{ item.prices[store].unit }})</small>
+                    {% else %}
+                    N/A
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/" class="back-link">&larr; Analyze Another List</a>
+</body>
+</html>
