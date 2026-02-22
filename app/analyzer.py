@@ -1,6 +1,9 @@
 class Analyzer:
     def __init__(self):
-        self.stores = ["Store A", "Store B", "Store C"]
+        self.stores = [
+            "Walmart", "Kroger", "Costco", "Publix", "Whole Foods",
+            "Trader Joe's", "Aldi", "Target", "Safeway", "H-E-B"
+        ]
 
     def find_cheapest_store(self, grocery_list, scraper):
         """
@@ -44,7 +47,8 @@ class Analyzer:
                 item_details.append(item_entry)
 
                 for store, details in prices.items():
-                    store_totals[store] += details["price"]
+                    if store in store_totals:
+                         store_totals[store] += details["price"]
             else:
                 # Item not found (this shouldn't happen with the mock scraper's fallback)
                 item_details.append({
